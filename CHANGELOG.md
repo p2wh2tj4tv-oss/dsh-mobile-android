@@ -19,3 +19,4 @@
 - **1.9**：回退到此前确认有效的 v1.4 焦点逻辑（回车后 250ms 再 focus contenteditable，单次）。
 - **1.10**：实测发现 Android 16 edge-to-edge 下 `adjustResize` 没让 WebView 随键盘缩小（键盘弹出 innerHeight 仍 782，只靠页面滚动露输入框），这才是候选栏收起时闪框的根因。给 WebView 容器加 `imePadding()`（键盘弹出 innerHeight 782→445），并恢复高度锁：键盘打开时只随变高缩小、不随候选栏收起（445→480）立刻恢复，等键盘关闭回到 782。
 - **1.11**：修复 Access mode / Select model 菜单打开后被压成一条线（100dvh=0）。根因是 AndroidView 里 WebView 创建时没有 layoutParams，Chromium 把初始 viewport 高度算成 0；显式设 MATCH_PARENT 后 100dvh 从 0→782，菜单 max-height 0→758px、高度 8→110px。
+- **1.12**：首页设计整改（封面 Hero、3 步引导、错误卡、连接 loading、连不上提示、480dp 限宽）+ WebView 顶栏封面头像。
