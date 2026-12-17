@@ -64,7 +64,7 @@ private const val WEB_HEIGHT_FIX =
 
 /** Keep the DSH composer focused after Enter (send), like the WeChat/QQ composer. */
 private const val WEB_KEEP_FOCUS_JS =
-    """(function(){if(window.__dshMobileKeepFocus)return;window.__dshMobileKeepFocus=true;window.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){setTimeout(function(){var c=document.querySelector('[contenteditable=true]');if(c)c.focus()},250)}},true)})()"""
+    """(function(){if(window.__dshMobileKeepFocus)return;window.__dshMobileKeepFocus=true;function keep(){var c=document.querySelector('[contenteditable=true]');if(c&&document.activeElement!==c)c.focus()}window.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){setTimeout(keep,0);var i=0,t=setInterval(function(){keep();if(++i>=32)clearInterval(t)},25)}},true)})()"""
 
 /**
  * The full DSH Web UI in a WebView. It intentionally uses DSH's own plugin
