@@ -49,14 +49,19 @@ private const val WEB_HEIGHT_FIX =
         if(r&&r.childElementCount>0&&txt.length>20){
           clearInterval(timer);
           setTimeout(function(){
-            function apply(){var h=window.innerHeight+'px';
-              document.documentElement.style.setProperty('height',h,'important');
-              document.body.style.setProperty('height',h,'important');
-              document.getElementById('root').style.setProperty('height',h,'important');
+            var full=window.innerHeight,floor=full;
+            function write(h){var px=h+'px';
+              document.documentElement.style.setProperty('height',px,'important');
+              document.body.style.setProperty('height',px,'important');
+              document.getElementById('root').style.setProperty('height',px,'important');
               document.getElementById('root').style.setProperty('width','100%','important');
             }
-            apply();
-            window.addEventListener('resize',apply);
+            write(full);
+            window.addEventListener('resize',function(){
+              var h=window.innerHeight;
+              if(h>=full-1){full=h;floor=h;write(h);return;}
+              if(h<floor){floor=h;write(h);}
+            });
           },350);
         } else if(++tries>150){clearInterval(timer)}
       },200)
