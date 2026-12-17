@@ -1,6 +1,7 @@
 package com.dshmobile.app.ui
 
 import android.net.Uri
+import android.view.ViewGroup
 import android.app.Activity
 import android.widget.Toast
 import android.util.Log
@@ -149,6 +150,10 @@ fun DshWebScreen(vm: DshViewModel) {
                 modifier = Modifier.fillMaxSize(),
                 factory = { ctx ->
                     WebView(ctx).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                        )
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
                         // Crucial for DSH's mobile breakpoints: without wide viewport the
