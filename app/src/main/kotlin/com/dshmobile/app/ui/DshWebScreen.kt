@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -69,7 +70,7 @@ private const val WEB_HEIGHT_FIX =
 
 /** Keep the DSH composer focused after Enter (send), like the WeChat/QQ composer. */
 private const val WEB_KEEP_FOCUS_JS =
-    """(function(){if(window.__dshMobileKeepFocus)return;window.__dshMobileKeepFocus=true;function keep(){var c=document.querySelector('[contenteditable=true]');if(c&&document.activeElement!==c)c.focus()}window.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){setTimeout(keep,0);var i=0,t=setInterval(function(){keep();if(++i>=32)clearInterval(t)},25)}},true)})()"""
+    """(function(){if(window.__dshMobileKeepFocus)return;window.__dshMobileKeepFocus=true;window.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){setTimeout(function(){var c=document.querySelector('[contenteditable=true]');if(c)c.focus()},250)}},true)})()"""
 
 /**
  * The full DSH Web UI in a WebView. It intentionally uses DSH's own plugin
@@ -143,7 +144,7 @@ fun DshWebScreen(vm: DshViewModel) {
             )
         },
     ) { inner ->
-        Box(Modifier.fillMaxSize().padding(inner)) {
+        Box(Modifier.fillMaxSize().padding(inner).imePadding()) {
             AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { ctx ->
